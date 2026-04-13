@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RedTeam Leaders — Elite Siber Güvenlik Topluluğu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c0f;
+    --bg2: #0d1117;
+    --bg3: #111820;
+    --surface: #131c26;
+    --surface2: #1a2535;
+    --border: #1e3042;
+    --border2: #2a4060;
+    --red: #e63946;
+    --red2: #ff6b6b;
+    --green: #00ff88;
+    --green2: #00cc6a;
+    --cyan: #00d4ff;
+    --yellow: #ffd700;
+    --text: #c9d8e8;
+    --text2: #7a9bb5;
+    --text3: #3d5a75;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Rajdhani', sans-serif;
+    --display: 'Orbitron', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+
+  /* SCANLINE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* GRID BACKGROUND */
+  .grid-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(8, 12, 15, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo .bracket { color: var(--text3); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text2);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::before { content: '> '; color: var(--text3); }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-links a:hover::before { color: var(--cyan); }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--red);
+    color: var(--red);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 8px 20px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover {
+    background: var(--red);
+    color: white;
+    box-shadow: 0 0 20px rgba(230, 57, 70, 0.3);
+  }
+
+  /* MAIN LAYOUT */
+  main { padding-top: 60px; position: relative; z-index: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-corner {
+    position: absolute;
+    top: 80px; right: 60px;
+    width: 400px;
+    height: 400px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    opacity: 0.4;
+  }
+  .hero-corner::before {
+    content: '';
+    position: absolute;
+    top: 20px; left: 20px; right: 20px; bottom: 20px;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--green);
+    letter-spacing: 3px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--green);
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 .red { color: var(--red); }
+  .hero h1 .dim { color: var(--text3); }
+  .hero-sub {
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--text2);
+    max-width: 540px;
+    margin: 1.5rem 0 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-sub span { color: var(--cyan); }
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    background: var(--red);
+    color: white;
+    border: none;
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 14px 32px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.2s;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .btn-primary:hover { background: var(--red2); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text2);
+    border: 1px solid var(--border2);
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 14px 32px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+  .hero-stats {
+    position: absolute;
+    bottom: 60px;
+    display: flex;
+    gap: 3rem;
+  }
+  .hero-stat-num {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--red);
+    display: block;
+  }
+  .hero-stat-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 2px;
+  }
+
+  /* SECTION */
+  section { padding: 5rem 4rem; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 3rem;
+  }
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 3px;
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border2), transparent);
+  }
+
+  /* LEADERBOARD */
+  #leaderboard { background: var(--bg2); }
+  .leaderboard-table { width: 100%; border-collapse: collapse; }
+  .leaderboard-table th {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 2px;
+    text-align: left;
+    padding: 0 1rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .leaderboard-table td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(30, 48, 66, 0.4);
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--text2);
+    vertical-align: middle;
+  }
+  .leaderboard-table tr:hover td { background: var(--surface); }
+  .rank {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    width: 50px;
+  }
+  .rank-1 { color: var(--yellow); }
+  .rank-2 { color: #c0c0c0; }
+  .rank-3 { color: #cd7f32; }
+  .rank-other { color: var(--text3); }
+  .player-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 2px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .av-red { color: var(--red); border-color: var(--red); }
+  .av-cyan { color: var(--cyan); border-color: var(--cyan); }
+  .av-green { color: var(--green); border-color: var(--green); }
+  .av-yellow { color: var(--yellow); border-color: var(--yellow); }
+  .player-handle { color: var(--text); font-weight: 500; }
+  .player-handle small { display: block; color: var(--text3); font-size: 11px; margin-top: 2px; }
+  .score-bar-wrap { display: flex; align-items: center; gap: 12px; }
+  .score-bar {
+    height: 4px;
+    background: var(--border);
+    flex: 1;
+    max-width: 160px;
+  }
+  .score-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--red), var(--red2));
+  }
+  .score-num { color: var(--red2); font-size: 15px; min-width: 50px; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    border: 1px solid;
+  }
+  .badge-exploit { color: var(--red); border-color: var(--red); background: rgba(230,57,70,0.08); }
+  .badge-re { color: var(--cyan); border-color: var(--cyan); background: rgba(0,212,255,0.08); }
+  .badge-pwn { color: var(--green); border-color: var(--green); background: rgba(0,255,136,0.08); }
+  .badge-crypto { color: var(--yellow); border-color: var(--yellow); background: rgba(255,215,0,0.08); }
+  .badge-web { color: #b48eff; border-color: #b48eff; background: rgba(180,142,255,0.08); }
+
+  /* CHALLENGES */
+  #challenges { background: var(--bg); }
+  .challenges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .challenge-card {
+    background: var(--bg2);
+    padding: 1.5rem;
+    transition: background 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .challenge-card:hover { background: var(--surface); }
+  .challenge-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--border2);
+    transition: background 0.2s;
+  }
+  .challenge-card.diff-easy::before { background: var(--green2); }
+  .challenge-card.diff-medium::before { background: var(--yellow); }
+  .challenge-card.diff-hard::before { background: var(--red); }
+  .challenge-card.diff-insane::before { background: #ff0066; }
+  .ch-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+  .ch-title { font-family: var(--display); font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: 0.5px; }
+  .ch-pts {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--red);
+  }
+  .ch-pts span { font-size: 10px; color: var(--text3); display: block; text-align: right; margin-top: -2px; }
+  .ch-desc { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 1rem; }
+  .ch-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .diff-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+  }
+  .diff-easy { color: var(--green); border: 1px solid var(--green); background: rgba(0,255,136,0.06); }
+  .diff-medium { color: var(--yellow); border: 1px solid var(--yellow); background: rgba(255,215,0,0.06); }
+  .diff-hard { color: var(--red2); border: 1px solid var(--red2); background: rgba(255,107,107,0.06); }
+  .diff-insane { color: #ff0066; border: 1px solid #ff0066; background: rgba(255,0,102,0.06); }
+  .ch-solves { font-family: var(--mono); font-size: 11px; color: var(--text3); margin-left: auto; }
+
+  /* WRITEUPS / BLOG */
+  #writeups { background: var(--bg2); }
+  .writeups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+  }
+  .writeup-card {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    background: var(--bg);
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .writeup-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .wu-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem; }
+  .wu-date { font-family: var(--mono); font-size: 11px; color: var(--text3); }
+  .wu-author { font-family: var(--mono); font-size: 11px; color: var(--red); }
+  .wu-title { font-family: var(--sans); font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; line-height: 1.3; }
+  .wu-excerpt { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 1rem; }
+  .wu-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .wu-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    letter-spacing: 1px;
+  }
+
+  /* TEAM */
+  #team { background: var(--bg); }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .team-card {
+    background: var(--bg2);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: background 0.2s;
+  }
+  .team-card:hover { background: var(--surface); }
+  .team-avatar {
+    width: 64px; height: 64px;
+    border-radius: 2px;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    border: 1px solid;
+    background: var(--surface2);
+  }
+  .team-handle {
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+  .team-role {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+  .team-badges { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+
+  /* TERMINAL SECTION */
+  #join { background: var(--bg2); }
+  .terminal-box {
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    max-width: 680px;
+    margin: 0 auto;
+    font-family: var(--mono);
+  }
+  .terminal-bar {
+    background: var(--surface2);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .terminal-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+  .td-red { background: #e63946; }
+  .td-yellow { background: #ffd700; }
+  .td-green { background: #00ff88; }
+  .terminal-title { font-size: 12px; color: var(--text3); margin-left: auto; letter-spacing: 1px; }
+  .terminal-body { padding: 1.5rem 2rem; min-height: 260px; }
+  .t-line { line-height: 2; font-size: 14px; }
+  .t-prompt { color: var(--green); }
+  .t-cmd { color: var(--text); }
+  .t-out { color: var(--text2); }
+  .t-high { color: var(--cyan); }
+  .t-red { color: var(--red); }
+  .cursor-block {
+    display: inline-block;
+    width: 9px; height: 16px;
+    background: var(--green);
+    vertical-align: middle;
+    animation: blink 0.8s step-end infinite;
+  }
+  .join-form { margin-top: 2rem; display: flex; flex-direction: column; gap: 12px; }
+  .join-input {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .join-input:focus { border-color: var(--cyan); }
+  .join-input::placeholder { color: var(--text3); }
+  .join-submit {
+    background: var(--red);
+    border: none;
+    color: white;
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 14px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.2s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .join-submit:hover { background: var(--red2); }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 2px;
+  }
+  .footer-copy { font-family: var(--mono); font-size: 12px; color: var(--text3); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-family: var(--mono); font-size: 12px; color: var(--text3); text-decoration: none; }
+  .footer-links a:hover { color: var(--cyan); }
+
+  /* SCROLL ANIM */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ACTIVE NAV */
+  nav a.active { color: var(--red) !important; }
+  nav a.active::before { color: var(--red) !important; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    section { padding: 3rem 1.5rem; }
+    .hero { padding: 4rem 1.5rem; }
+    .hero-corner { display: none; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav id="navbar">
+  <div class="nav-logo">
+    <span class="bracket">[</span>RTL<span class="bracket">]</span>
+  </div>
+  <div class="nav-links">
+    <a href="#leaderboard">LIDERBOARD</a>
+    <a href="#challenges">CHALLENGES</a>
+    <a href="#writeups">WRITEUPS</a>
+    <a href="#team">TEAM</a>
+  </div>
+  <a href="#join" class="nav-cta">JOIN NOW</a>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-tag">SYSTEM ONLINE // TÜRKIYE RED TEAM COMMUNITY</div>
+    <h1>
+      RED<span class="red">TEAM</span><br>
+      <span class="dim">LEADERS</span>
+    </h1>
+    <p class="hero-sub">
+      Türkiye'nin en seçkin siber güvenlik ve CTF topluluğu.<br>
+      <span>Exploit</span> yaz, <span>challenge</span> çöz, liderlik tablosuna gir.<br>
+      Bilgiyi paylaş, topluluğu güçlendir.
+    </p>
+    <div class="hero-actions">
+      <a href="#join" class="btn-primary">TOPLULUĞA KATIL</a>
+      <a href="#challenges" class="btn-secondary">CHALLENGE'LARI GÖR</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num" id="stat-members">847</span>
+        <span class="hero-stat-label">ACTIVE MEMBERS</span>
+      </div>
+      <div>
+        <span class="hero-stat-num" id="stat-challenges">312</span>
+        <span class="hero-stat-label">CHALLENGES</span>
+      </div>
+      <div>
+        <span class="hero-stat-num" id="stat-solves">14.2K</span>
+        <span class="hero-stat-label">TOTAL SOLVES</span>
+      </div>
+      <div>
+        <span class="hero-stat-num" id="stat-ctf">38</span>
+        <span class="hero-stat-label">CTF WINS</span>
+      </div>
+    </div>
+    <div class="hero-corner"></div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section id="leaderboard">
+    <div class="section-header fade-in">
+      <div class="section-tag">01 // LEADERBOARD</div>
+      <div class="section-title">HALL OF FAME</div>
+      <div class="section-line"></div>
+    </div>
+    <table class="leaderboard-table fade-in">
+      <thead>
+        <tr>
+          <th>RANK</th>
+          <th>PLAYER</th>
+          <th>SPECIALTY</th>
+          <th>SCORE</th>
+          <th>SOLVES</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="rank rank-1">#1</td>
+          <td><div class="player-name"><div class="avatar av-red">N0</div><div class="player-handle">n0x_r00t<small>@İstanbul</small></div></div></td>
+          <td><span class="badge badge-exploit">EXPLOIT DEV</span></td>
+          <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:100%"></div></div><span class="score-num">9,840</span></div></td>
+          <td style="color:var(--text3)">247</td>
+        </tr>
+        <tr>
+          <td class="rank rank-2">#2</td>
+          <td><div class="player-name"><div class="avatar av-cyan">SH</div><div class="player-handle">sh4dow_w0lf<small>@Ankara</small></div></div></td>
+          <td><span class="badge badge-re">REV ENG</span></td>
+          <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:88%"></div></div><span class="score-num">8,665</span></div></td>
+          <td style="color:var(--text3)">198</td>
+        </tr>
+        <tr>
+          <td class="rank rank-3">#3</td>
+          <td><div class="player-name"><div class="avatar av-green">0X</div><div class="player-handle">0xV3rt3x<small>@İzmir</small></div></div></td>
+          <td><span class="badge badge-pwn">PWNER</span></td>
+          <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:79%"></div></div><span class="score-num">7,780</span></div></td>
+          <td style="color:var(--text3)">176</td>
+        </tr>
+        <tr>
+          <td class="rank rank-other">#4</td>
+          <td><div class="player-name"><div class="avatar av-yellow">CR</div><div class="player-handle">cryptik_tr<small>@Bursa</small></div></div></td>
+          <td><span class="badge badge-crypto">CRYPTO</span></td>
+          <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:71%"></div></div><span class="score-num">6,990</span></div></td>
+          <td style="color:var(--text3)">152</td>
+        </tr>
+        <tr>
+          <td class="rank rank-other">#5</td>
+          <td><div class="player-name"><div class="avatar" style="color:#b48eff;border-color:#b48eff">WH</div><div class="player-handle">w3b_gh0st<small>@İstanbul</small></div></div></td>
+          <td><span class="badge badge-web">WEB HACK</span></td>
+          <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:62%"></div></div><span class="score-num">6,100</span></div></td>
+          <td style="color:var(--text3)">139</td>
+        </tr>
+        <tr>
+          <td class="rank rank-other">#6</td>
+          <td><div class="player-name"><div class="avatar av-red">BK</div><div class="player-handle">b1nary_k1ng<small>@Antalya</small></div></div></td>
+          <td><span class="badge badge-pwn">PWNER</span></td>
+          <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:55%"></div></div><span class="score-num">5,420</span></div></td>
+          <td style="color:var(--text3)">121</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CHALLENGES -->
+  <section id="challenges">
+    <div class="section-header fade-in">
+      <div class="section-tag">02 // CHALLENGES</div>
+      <div class="section-title">CTF ARENA</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="challenges-grid fade-in">
+      <div class="challenge-card diff-insane">
+        <div class="ch-header">
+          <div class="ch-title">KERNEL_ESCAPE_v3</div>
+          <div class="ch-pts">500<span>PUAN</span></div>
+        </div>
+        <p class="ch-desc">Linux kernel 5.15 üzerinde çalışan bir servis. Heap overflow ile privilege escalation gerçekleştir. Sadece 3 kişi çözdü.</p>
+        <div class="ch-meta">
+          <span class="badge badge-pwn">PWN</span>
+          <span class="diff-label diff-insane">INSANE</span>
+          <span class="ch-solves">3 çözüm</span>
+        </div>
+      </div>
+      <div class="challenge-card diff-hard">
+        <div class="ch-header">
+          <div class="ch-title">JWT_BYPASS_2024</div>
+          <div class="ch-pts">350<span>PUAN</span></div>
+        </div>
+        <p class="ch-desc">Modern bir web uygulamasının authentication mekanizmasını bypass et. Algorithm confusion saldırısı uygulanabilir.</p>
+        <div class="ch-meta">
+          <span class="badge badge-web">WEB</span>
+          <span class="diff-label diff-hard">HARD</span>
+          <span class="ch-solves">17 çözüm</span>
+        </div>
+      </div>
+      <div class="challenge-card diff-hard">
+        <div class="ch-header">
+          <div class="ch-title">PACKED_MALWARE_RE</div>
+          <div class="ch-pts">300<span>PUAN</span></div>
+        </div>
+        <p class="ch-desc">Obfuscated ve packed bir PE binary'i analiz et. Anti-debug tekniklerini aşarak gizli payload'u ortaya çıkar.</p>
+        <div class="ch-meta">
+          <span class="badge badge-re">REV ENG</span>
+          <span class="diff-label diff-hard">HARD</span>
+          <span class="ch-solves">24 çözüm</span>
+        </div>
+      </div>
+      <div class="challenge-card diff-medium">
+        <div class="ch-header">
+          <div class="ch-title">AES_ORACLE</div>
+          <div class="ch-pts">200<span>PUAN</span></div>
+        </div>
+        <p class="ch-desc">CBC mode encryption oracle'ı kullanarak padding oracle saldırısı gerçekleştir ve şifreli mesajı çöz.</p>
+        <div class="ch-meta">
+          <span class="badge badge-crypto">CRYPTO</span>
+          <span class="diff-label diff-medium">MEDIUM</span>
+          <span class="ch-solves">58 çözüm</span>
+        </div>
+      </div>
+      <div class="challenge-card diff-medium">
+        <div class="ch-header">
+          <div class="ch-title">ROP_CHAIN_101</div>
+          <div class="ch-pts">200<span>PUAN</span></div>
+        </div>
+        <p class="ch-desc">ASLR ve DEP aktifken ROP gadget'ları kullanarak ret2libc saldırısı gerçekleştir. x64 binary.</p>
+        <div class="ch-meta">
+          <span class="badge badge-pwn">PWN</span>
+          <span class="diff-label diff-medium">MEDIUM</span>
+          <span class="ch-solves">71 çözüm</span>
+        </div>
+      </div>
+      <div class="challenge-card diff-easy">
+        <div class="ch-header">
+          <div class="ch-title">SQL_BLIND_HUNT</div>
+          <div class="ch-pts">100<span>PUAN</span></div>
+        </div>
+        <p class="ch-desc">Blind SQL injection açığı bulunan bir uygulamada boolean-based injection ile flag'i çek.</p>
+        <div class="ch-meta">
+          <span class="badge badge-web">WEB</span>
+          <span class="diff-label diff-easy">EASY</span>
+          <span class="ch-solves">183 çözüm</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITEUPS -->
+  <section id="writeups">
+    <div class="section-header fade-in">
+      <div class="section-tag">03 // WRITEUPS</div>
+      <div class="section-title">KNOWLEDGE BASE</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="writeups-grid fade-in">
+      <div class="writeup-card">
+        <div class="wu-meta">
+          <span class="wu-date">09 ARALIK 2024</span>
+          <span>·</span>
+          <span class="wu-author">n0x_r00t</span>
+        </div>
+        <div class="wu-title">CVE-2024-XXXX: Kernel UAF ile Ring-0 Code Execution</div>
+        <p class="wu-excerpt">Linux 6.6 çekirdeğindeki use-after-free zafiyetini analiz ederek tam privilege escalation elde etme süreci. PoC kodu dahil.</p>
+        <div class="wu-tags">
+          <span class="wu-tag">KERNEL</span>
+          <span class="wu-tag">EXPLOIT</span>
+          <span class="wu-tag">CVE</span>
+        </div>
+      </div>
+      <div class="writeup-card">
+        <div class="wu-meta">
+          <span class="wu-date">05 ARALIK 2024</span>
+          <span>·</span>
+          <span class="wu-author">sh4dow_w0lf</span>
+        </div>
+        <div class="wu-title">HackTheBox — ShadowCore Makinesi Çözüm Yazısı</div>
+        <p class="wu-excerpt">Active Directory pivoting, Kerberoasting ve DCSync kombinasyonu ile Domain Admin hakları elde etme adımları.</p>
+        <div class="wu-tags">
+          <span class="wu-tag">HTB</span>
+          <span class="wu-tag">AD</span>
+          <span class="wu-tag">KERBEROS</span>
+        </div>
+      </div>
+      <div class="writeup-card">
+        <div class="wu-meta">
+          <span class="wu-date">01 ARALIK 2024</span>
+          <span>·</span>
+          <span class="wu-author">0xV3rt3x</span>
+        </div>
+        <div class="wu-title">Heap Grooming ile glibc 2.39 House of Einherjar</div>
+        <p class="wu-excerpt">Modern glibc sürümlerinde heap yönetimini manipüle ederek controlled write primitifi elde etme tekniği.</p>
+        <div class="wu-tags">
+          <span class="wu-tag">HEAP</span>
+          <span class="wu-tag">GLIBC</span>
+          <span class="wu-tag">PWN</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="section-header fade-in">
+      <div class="section-tag">04 // TEAM</div>
+      <div class="section-title">CORE MEMBERS</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="team-grid fade-in">
+      <div class="team-card">
+        <div class="team-avatar av-red" style="width:64px;height:64px;border-radius:2px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:22px;font-weight:700;border:1px solid var(--red);background:var(--surface2);color:var(--red)">N0</div>
+        <div class="team-handle">n0x_r00t</div>
+        <div class="team-role">EXPLOIT DEVELOPER</div>
+        <div class="team-badges">
+          <span class="badge badge-exploit">KERNEL</span>
+          <span class="badge badge-pwn">PWN</span>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="width:64px;height:64px;border-radius:2px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:22px;font-weight:700;border:1px solid var(--cyan);background:var(--surface2);color:var(--cyan)">SH</div>
+        <div class="team-handle">sh4dow_w0lf</div>
+        <div class="team-role">REVERSE ENGINEER</div>
+        <div class="team-badges">
+          <span class="badge badge-re">RE</span>
+          <span class="badge badge-crypto">MALWARE</span>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="width:64px;height:64px;border-radius:2px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:22px;font-weight:700;border:1px solid var(--green);background:var(--surface2);color:var(--green)">0X</div>
+        <div class="team-handle">0xV3rt3x</div>
+        <div class="team-role">HEAP PWNER</div>
+        <div class="team-badges">
+          <span class="badge badge-pwn">HEAP</span>
+          <span class="badge badge-exploit">ROP</span>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="width:64px;height:64px;border-radius:2px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:22px;font-weight:700;border:1px solid var(--yellow);background:var(--surface2);color:var(--yellow)">CR</div>
+        <div class="team-handle">cryptik_tr</div>
+        <div class="team-role">CRYPTANALYST</div>
+        <div class="team-badges">
+          <span class="badge badge-crypto">CRYPTO</span>
+          <span class="badge badge-re">MATH</span>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="width:64px;height:64px;border-radius:2px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:22px;font-weight:700;border:1px solid #b48eff;background:var(--surface2);color:#b48eff">WH</div>
+        <div class="team-handle">w3b_gh0st</div>
+        <div class="team-role">WEB SECURITY</div>
+        <div class="team-badges">
+          <span class="badge badge-web">XSS</span>
+          <span class="badge badge-web">SQLI</span>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="width:64px;height:64px;border-radius:2px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:22px;font-weight:700;border:1px solid var(--red);background:var(--surface2);color:var(--red)">BK</div>
+        <div class="team-handle">b1nary_k1ng</div>
+        <div class="team-role">BINARY ANALYST</div>
+        <div class="team-badges">
+          <span class="badge badge-pwn">STACK</span>
+          <span class="badge badge-re">FORMAT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join">
+    <div class="section-header fade-in">
+      <div class="section-tag">05 // JOIN</div>
+      <div class="section-title">TOPLULUĞA KATIL</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="terminal-box fade-in">
+      <div class="terminal-bar">
+        <div class="terminal-dot td-red"></div>
+        <div class="terminal-dot td-yellow"></div>
+        <div class="terminal-dot td-green"></div>
+        <div class="terminal-title">rtl_register.sh</div>
+      </div>
+      <div class="terminal-body">
+        <div class="t-line"><span class="t-prompt">rtl@system:~$</span> <span class="t-cmd">./register --platform rtl</span></div>
+        <div class="t-line"><span class="t-out">[*] RTL kayıt sistemi başlatılıyor...</span></div>
+        <div class="t-line"><span class="t-out">[+] Hoş geldin. Bilgileri gir ve topluluğa katıl.</span></div>
+        <div class="t-line"><span class="t-high">[!] Tüm veriler şifreli işlenir. E-posta paylaşılmaz.</span></div>
+        <br>
+        <div class="join-form">
+          <input type="text" class="join-input" placeholder="$ handle (kullanıcı adı)" id="inp-handle">
+          <input type="email" class="join-input" placeholder="$ email_address" id="inp-email">
+          <input type="text" class="join-input" placeholder="$ specialty (pwn / re / web / crypto)" id="inp-spec">
+          <button class="join-submit" onclick="handleJoin()">EXECUTE REGISTER //</button>
+        </div>
+        <div id="join-result" style="margin-top:1rem;font-family:var(--mono);font-size:13px;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">[RTL] REDTEAM LEADERS</div>
+  <div class="footer-copy">© 2024 RedTeam Leaders — Türkiye. Tüm hakları saklıdır.</div>
+  <div class="footer-links">
+    <a href="#">GitHub</a>
+    <a href="#">Discord</a>
+    <a href="#">Twitter</a>
+    <a href="#">Rules</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll animations
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => obs.observe(el));
+
+  // Nav active section
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) cur = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+    });
+    // Nav bg
+    const nav = document.getElementById('navbar');
+    nav.style.borderBottomColor = window.scrollY > 10 ? 'rgba(30,48,66,0.8)' : 'var(--border)';
+  });
+
+  // Join form
+  function handleJoin() {
+    const h = document.getElementById('inp-handle').value.trim();
+    const e = document.getElementById('inp-email').value.trim();
+    const s = document.getElementById('inp-spec').value.trim();
+    const res = document.getElementById('join-result');
+    if (!h || !e) {
+      res.innerHTML = '<span style="color:var(--red)">[!] HATA: Handle ve email zorunludur.</span>';
+      return;
+    }
+    res.innerHTML = '<span style="color:var(--green)">[+] Kayıt alındı. Discord davet linki e-posta adresinize gönderilecek.</span><br><span style="color:var(--text2)">[*] Onay süreci: 24-48 saat.</span>';
+    document.getElementById('inp-handle').value = '';
+    document.getElementById('inp-email').value = '';
+    document.getElementById('inp-spec').value = '';
+  }
+
+  // Stat counter animation
+  function animateNum(el, target, suffix='') {
+    let cur = 0;
+    const step = target / 60;
+    const t = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = Math.floor(cur).toLocaleString('tr') + suffix;
+      if (cur >= target) clearInterval(t);
+    }, 25);
+  }
+  const heroObs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      animateNum(document.getElementById('stat-members'), 847);
+      animateNum(document.getElementById('stat-challenges'), 312);
+      animateNum(document.getElementById('stat-ctf'), 38);
+      heroObs.disconnect();
+    }
+  }, { threshold: 0.5 });
+  heroObs.observe(document.querySelector('.hero'));
+</script>
+</body>
+</html>
